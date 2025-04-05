@@ -28,7 +28,7 @@ import {
   Search,
   FileText,
   Activity,
-  Flask,
+  TestTube,
   Calendar,
   Clipboard,
   Download,
@@ -272,7 +272,7 @@ const EHR = () => {
                   <span className="hidden md:inline">Vitals</span>
                 </TabsTrigger>
                 <TabsTrigger value="labs" className="text-xs md:text-sm">
-                  <Flask className="h-4 w-4 md:mr-2" />
+                  <TestTube className="h-4 w-4 md:mr-2" />
                   <span className="hidden md:inline">Lab Results</span>
                 </TabsTrigger>
                 <TabsTrigger value="prescriptions" className="text-xs md:text-sm">
