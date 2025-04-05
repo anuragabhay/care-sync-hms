@@ -35,14 +35,14 @@
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 210 79% 46%;
-    --sidebar-primary: 210 79% 46%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 199 92% 10%;
+    --sidebar-background: 210 79% 46%; /* Blue sidebar */
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 210 79% 95%;
+    --sidebar-primary-foreground: 210 79% 46%;
+    --sidebar-accent: 210 79% 30%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 214.3 31.8% 91.4%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-border: 210 79% 40%;
+    --sidebar-ring: 210 79% 95%;
   }
 
   .dark {
@@ -74,14 +74,14 @@
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
 
-    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-background: 210 79% 30%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 210 79% 46%;
+    --sidebar-primary: 210 79% 70%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 199 92% 46%;
+    --sidebar-accent: 210 79% 20%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 217.2 32.6% 17.5%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-border: 210 79% 25%;
+    --sidebar-ring: 210 79% 70%;
   }
 }
 
@@ -107,5 +107,13 @@
   
   .stat-label {
     @apply text-sm text-gray-500;
+  }
+
+  .blue-card {
+    @apply bg-primary text-white rounded-lg shadow-md p-6;
+  }
+  
+  .blue-card-light {
+    @apply bg-primary/10 text-primary rounded-lg shadow-sm p-6;
   }
 }

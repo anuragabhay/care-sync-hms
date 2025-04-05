@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -9,6 +10,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarHeader,
 } from "@/components/ui/sidebar";
 import {
   Calendar,
@@ -19,7 +21,7 @@ import {
   Heart,
   Activity,
   Pill,
-  FlaskConical,
+  TestTube,
   DollarSign,
   Shield,
   Truck,
@@ -76,7 +78,7 @@ export function AppSidebar() {
     {
       title: "Laboratory",
       url: "/laboratory",
-      icon: FlaskConical,
+      icon: TestTube,
     },
     {
       title: "Emergency",
@@ -128,13 +130,13 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar className="border-r">
-      <div className="py-4 px-3 flex items-center justify-center">
+    <Sidebar className="border-r bg-sidebar">
+      <SidebarHeader className="py-4 px-3">
         <Link to="/" className="flex items-center space-x-2">
           <Heart className="h-8 w-8 text-medical-blue" />
-          <span className="font-bold text-xl">CareSync HMS</span>
+          <span className="font-bold text-xl text-sidebar-foreground">CareSync HMS</span>
         </Link>
-      </div>
+      </SidebarHeader>
 
       <SidebarContent>
         {/* Main Menu Group */}

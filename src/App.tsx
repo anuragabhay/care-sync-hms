@@ -10,6 +10,8 @@ import Patients from "@/pages/Patients";
 import Appointments from "@/pages/Appointments";
 import EHR from "@/pages/EHR";
 import Reports from "@/pages/Reports";
+import Reception from "@/pages/Reception";
+import Billing from "@/pages/Billing";
 import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -25,8 +27,8 @@ const App = () => (
           <Route path="/patients" element={<MainLayout><Patients /></MainLayout>} />
           <Route path="/appointments" element={<MainLayout><Appointments /></MainLayout>} />
           <Route path="/ehr" element={<MainLayout><EHR /></MainLayout>} />
-          <Route path="/reception" element={<MainLayout><div className="p-6">Reception Module Under Construction</div></MainLayout>} />
-          <Route path="/billing" element={<MainLayout><div className="p-6">Billing Module Under Construction</div></MainLayout>} />
+          <Route path="/reception" element={<MainLayout><Reception /></MainLayout>} />
+          <Route path="/billing" element={<MainLayout><Billing /></MainLayout>} />
           <Route path="/pharmacy" element={<MainLayout><div className="p-6">Pharmacy Module Under Construction</div></MainLayout>} />
           <Route path="/laboratory" element={<MainLayout><div className="p-6">Laboratory Module Under Construction</div></MainLayout>} />
           <Route path="/emergency" element={<MainLayout><div className="p-6">Emergency Module Under Construction</div></MainLayout>} />

@@ -22,11 +22,11 @@ interface MainLayoutProps {
 const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full">
+      <div className="flex min-h-screen w-full bg-background">
         <AppSidebar />
         <div className="flex flex-col flex-1 overflow-hidden">
           {/* Header */}
-          <header className="border-b bg-white px-6 py-3 flex items-center justify-between">
+          <header className="border-b bg-white px-6 py-3 flex items-center justify-between shadow-sm">
             <div className="flex items-center gap-4">
               <SidebarTrigger />
               <div className="relative w-72">
