@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -11,6 +10,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarHeader,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import {
   Calendar,
@@ -33,6 +33,8 @@ import { cn } from "@/lib/utils";
 
 export function AppSidebar() {
   const location = useLocation();
+  const { state } = useSidebar();
+  const isCollapsed = state === "collapsed";
   
   // Define main menu items
   const mainMenuItems = [
@@ -130,15 +132,23 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar className="border-r bg-sidebar">
+    <Sidebar className="border-r bg-sidebar dark:bg-gray-900">
       <SidebarHeader className="py-4 px-3">
         <Link to="/" className="flex items-center space-x-2">
-          <Heart className="h-8 w-8 text-medical-blue" />
-          <span className="font-bold text-xl text-sidebar-foreground">CareSync HMS</span>
+          {isCollapsed ? (
+            <div className="bg-blue-600 text-white flex items-center justify-center w-8 h-8 rounded-md">
+              <span className="font-bold">CS</span>
+            </div>
+          ) : (
+            <>
+              <Heart className="h-8 w-8 text-blue-600" />
+              <span className="font-bold text-xl text-sidebar-foreground dark:text-white">CareSync HMS</span>
+            </>
+          )}
         </Link>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="custom-scrollbar">
         {/* Main Menu Group */}
         <SidebarGroup>
           <SidebarGroupLabel>Main</SidebarGroupLabel>
@@ -147,7 +157,8 @@ export function AppSidebar() {
               {mainMenuItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild className={cn(
-                    isActive(item.url) && "bg-primary/10 text-primary font-medium"
+                    isActive(item.url) && "bg-blue-100 dark:bg-blue-800/40 text-blue-600 dark:text-blue-300 font-medium",
+                    "hover:bg-blue-50 dark:hover:bg-blue-800/20 hover:text-blue-600 dark:hover:text-blue-300"
                   )}>
                     <Link to={item.url}>
                       <item.icon className="h-4 w-4" />
@@ -168,7 +179,8 @@ export function AppSidebar() {
               {operationsMenuItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild className={cn(
-                    isActive(item.url) && "bg-primary/10 text-primary font-medium"
+                    isActive(item.url) && "bg-blue-100 dark:bg-blue-800/40 text-blue-600 dark:text-blue-300 font-medium",
+                    "hover:bg-blue-50 dark:hover:bg-blue-800/20 hover:text-blue-600 dark:hover:text-blue-300"
                   )}>
                     <Link to={item.url}>
                       <item.icon className="h-4 w-4" />
@@ -189,7 +201,8 @@ export function AppSidebar() {
               {otherMenuItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild className={cn(
-                    isActive(item.url) && "bg-primary/10 text-primary font-medium"
+                    isActive(item.url) && "bg-blue-100 dark:bg-blue-800/40 text-blue-600 dark:text-blue-300 font-medium",
+                    "hover:bg-blue-50 dark:hover:bg-blue-800/20 hover:text-blue-600 dark:hover:text-blue-300"
                   )}>
                     <Link to={item.url}>
                       <item.icon className="h-4 w-4" />
